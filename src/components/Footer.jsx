@@ -1,5 +1,3 @@
-import Logo from './Logo.jsx'
-
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-line px-5 md:px-8 pt-10 pb-8">
@@ -11,7 +9,6 @@ export default function Footer() {
               href="https://birdieplay.co"
               className="inline-flex items-center gap-2 text-[13px] font-medium text-ink px-[14px] py-2 rounded-pill border border-line bg-white transition-colors hover:border-line-2"
             >
-              <Logo size={16} color="#1D9E75" />
               Birdieplay
               <span className="text-ink-3 font-normal">&mdash; activities for parents</span>
             </a>
