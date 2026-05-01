@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birdiecare — Pregnancy nutrition, simplified</title>
+<meta name="description" content="Birdiecare tracks the 8 nutrients that actually matter in pregnancy. Tap, not type. 30 seconds a day." />
+<meta property="og:title" content="Birdiecare — Pregnancy nutrition, simplified" />
+<meta property="og:description" content="Know your baby is getting what they need — without logging every bite." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://birdiecare.co" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --coral-50:  #FAECE7;
+    --coral-100: #F5C4B3;
+    --coral-400: #D85A30;
+    --coral-700: #993C1D;
+    --coral-800: #712B13;
+    --coral-900: #4A1B0C;
+    --sand-50:   #F1EFE8;
+    --sand-100:  #D3D1C7;
+    --amber-50:  #FAEEDA;
+    --amber-700: #854F0B;
+    --amber-800: #633806;
+    --amber-900: #412402;
+    --teal-50:   #E1F5EE;
+    --teal-200:  #5DCAA5;
+    --teal-400:  #1D9E75;
+    --teal-700:  #0F6E56;
+    --ink:       #1A1715;
+    --ink-2:     #5F5C58;
+    --ink-3:     #908D88;
+    --line:      rgba(26, 23, 21, 0.10);
+    --line-2:    rgba(26, 23, 21, 0.20);
+    --bg:        #FBFAF7;
+    --white:     #FFFFFF;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    --r-sm:  6px;
+    --r-md:  10px;
+    --r-lg:  16px;
+    --r-xl:  24px;
+    --maxw:  1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--coral-400);
+    color: var(--white);
+    font-weight: 500;
+    transition: background 0.15s ease;
+  }
+  .nav-cta:hover { background: var(--coral-700); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    text-align: center;
+    padding: 64px 32px 48px;
+    background: var(--coral-50);
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--coral-700);
+    background: var(--coral-100);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    letter-spacing: 0.4px;
+  }
+  .h1 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 auto 20px;
+    max-width: 680px;
+    color: var(--ink);
+  }
+  .h1 em {
+    font-style: italic;
+    color: var(--coral-400);
+  }
+  .sub {
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--coral-400);
+    color: var(--white);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s ease, transform 0.15s ease;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--coral-700); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--coral-700);
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .btn-secondary:hover { color: var(--coral-900); }
+
+  /* ---------- PHONE MOCKUP ---------- */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 48px 0 0;
+  }
+  .phone {
+    width: 300px;
+    background: var(--white);
+    border: 0.5px solid var(--line-2);
+    border-radius: 32px;
+    padding: 20px 16px 24px;
+  }
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+    padding: 0 6px;
+  }
+  .phone-greeting {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0 0 2px;
+  }
+  .phone-week {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .phone-card {
+    background: var(--coral-50);
+    border-radius: 12px;
+    padding: 14px 14px;
+    margin-bottom: 14px;
+  }
+  .phone-card-label {
+    font-size: 11px;
+    color: var(--coral-700);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .phone-card-num {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--coral-900);
+    line-height: 1.1;
+  }
+  .phone-card-sub {
+    font-size: 11px;
+    color: var(--coral-700);
+    margin-top: 4px;
+  }
+  .nutrient-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .nutrient-row:last-child { border-bottom: none; }
+  .nutrient-name { font-size: 13px; font-weight: 500; }
+  .nutrient-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .bar { width: 80px; height: 4px; background: var(--sand-50); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--teal-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- SECTION BASE ---------- */
+  .section {
+    padding: 80px 32px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .section-bg-white { background: var(--white); }
+  .section-bg-sand { background: var(--sand-50); }
+  .section-full {
+    padding: 80px 32px;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    text-align: center;
+    color: var(--ink);
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--ink-2);
+    text-align: center;
+    max-width: 540px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .hiw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .hiw-card {
+    background: var(--sand-50);
+    border-radius: var(--r-lg);
+    padding: 28px 24px 0;
+    overflow: hidden;
+  }
+  .hiw-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--coral-700);
+    background: var(--coral-100);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hiw-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .hiw-desc {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0 0 24px;
+    min-height: 60px;
+  }
+  .hiw-visual {
+    background: var(--white);
+    border-radius: 12px 12px 0 0;
+    padding: 18px 16px 22px;
+    margin: 0 -4px;
+    border: 0.5px solid var(--line);
+    border-bottom: none;
+    min-height: 220px;
+  }
+
+  .vis-week-label {
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    letter-spacing: 0.6px;
+  }
+  .vis-week {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--coral-900);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .vis-track {
+    height: 4px;
+    background: var(--sand-50);
+    border-radius: 2px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .vis-track-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 55%;
+    background: var(--coral-400);
+    border-radius: 2px;
+  }
+  .vis-track-thumb {
+    position: absolute;
+    left: 55%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background: var(--white);
+    border: 2px solid var(--coral-400);
+    border-radius: 50%;
+  }
+  .vis-track-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+  }
+  .vis-tri-row { display: flex; gap: 6px; }
+  .vis-tri {
+    flex: 1;
+    padding: 8px 6px;
+    text-align: center;
+    background: var(--sand-50);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .vis-tri.active {
+    background: var(--coral-50);
+    color: var(--coral-700);
+    font-weight: 500;
+  }
+  .vis-priority {
+    margin-top: 16px;
+    padding: 11px;
+    background: var(--amber-50);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--amber-800);
+    line-height: 1.45;
+  }
+  .vis-priority strong {
+    color: var(--amber-900);
+    font-weight: 500;
+  }
+
+  .vis-nut-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .vis-nut-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .vis-nut-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #BA7517;
+  }
+  .vis-nut-status { font-size: 10px; color: var(--ink-3); }
+  .vis-foods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .vis-food {
+    background: var(--white);
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .vis-food.tapped {
+    background: var(--teal-50);
+    border-color: var(--teal-200);
+  }
+  .vis-food-icon {
+    font-size: 18px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .vis-food-name { font-size: 10px; font-weight: 500; }
+  .vis-food-meta {
+    font-size: 9px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .vis-food.tapped .vis-food-meta {
+    color: var(--teal-700);
+    font-weight: 500;
+  }
+  .vis-tap-hint {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-align: center;
+    padding: 10px;
+    background: var(--sand-50);
+    border-radius: 6px;
+  }
+
+  .vis-progress {
+    padding: 4px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .vis-ring-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 16px;
+  }
+  .vis-ring-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .vis-ring-num {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--coral-900);
+    line-height: 1;
+  }
+  .vis-ring-sub {
+    font-size: 10px;
+    color: var(--coral-700);
+    margin-top: 3px;
+    letter-spacing: 0.4px;
+  }
+  .vis-suggest {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--amber-50);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--amber-800);
+    line-height: 1.45;
+  }
+  .vis-suggest-title {
+    font-weight: 500;
+    color: var(--amber-900);
+    margin-bottom: 3px;
+  }
+
+  /* ---------- FEATURES ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 26px;
+    border: 0.5px solid var(--line);
+  }
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--coral-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .feature-desc {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ---------- COMPARE ---------- */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .compare-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 26px;
+    border: 0.5px solid var(--line);
+  }
+  .compare-card.bad { opacity: 0.65; }
+  .compare-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    text-transform: lowercase;
+  }
+  .compare-card.bad .compare-label { color: var(--ink-3); }
+  .compare-card.good .compare-label { color: var(--teal-700); }
+  .compare-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .compare-list li {
+    padding-left: 22px;
+    position: relative;
+    color: var(--ink-2);
+  }
+  .compare-list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .compare-card.bad .compare-list li::before {
+    content: "—";
+    color: var(--ink-3);
+  }
+  .compare-card.good .compare-list li::before {
+    content: "✓";
+    color: var(--teal-400);
+    font-weight: 500;
+  }
+
+  /* ---------- TRUST ---------- */
+  .trust-strip {
+    padding: 48px 32px;
+    background: var(--sand-50);
+    text-align: center;
+  }
+  .trust-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-2);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .trust-logos {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .trust-pill {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    padding: 7px 14px;
+    background: var(--white);
+    border-radius: 999px;
+    border: 0.5px solid var(--line);
+    letter-spacing: 0.3px;
+  }
+
+  /* ---------- BOTTOM CTA ---------- */
+  .cta-section {
+    padding: 80px 32px;
+    text-align: center;
+    background: var(--coral-50);
+  }
+  .cta-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 400;
+    margin: 0 0 14px;
+    color: var(--coral-900);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cta-sub {
+    font-size: 15px;
+    color: var(--coral-800);
+    margin: 0 auto 26px;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    padding: 40px 32px 32px;
+    border-top: 0.5px solid var(--line);
+    background: var(--white);
+  }
+  .footer-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 0.5px solid var(--line);
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .footer-family {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer-family-label {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .footer-family-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 0.5px solid var(--line);
+    background: var(--white);
+    transition: border-color 0.15s ease;
+  }
+  .footer-family-link:hover { border-color: var(--line-2); }
+  .footer-family-link span.tag {
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .footer-links {
+    display: flex;
+    gap: 22px;
+  }
+  .footer-links a:hover { color: var(--ink-2); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px) {
+    .hiw-grid { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 20px 40px; }
+    .section, .section-full, .cta-section, .trust-strip, .footer { padding-left: 20px; padding-right: 20px; }
+    .section { padding-top: 64px; padding-bottom: 64px; }
+    .footer-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="logo" aria-label="Birdiecare home">
+    <svg class="logo-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M8 18 Q8 10 16 10 Q22 10 24 14 L26 13 L25 16 L26 18 Q24 22 18 22 L12 22 Q8 22 8 18 Z" fill="#D85A30"/>
+      <circle cx="20" cy="14" r="1.2" fill="white"/>
+      <path d="M11 22 Q12 25 14 25" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M16 22 Q17 26 20 26" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span>Birdiecare</span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#inside">What's inside</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#start" class="nav-cta">Start free</a>
+</nav>
+
+<section class="hero">
+  <span class="eyebrow">Pregnancy nutrition, simplified</span>
+  <h1 class="h1">Know your baby is getting <em>what they need</em> &mdash; without logging every bite.</h1>
+  <p class="sub">Birdiecare tracks the 8 nutrients that actually matter in pregnancy. Tap, not type. 30 seconds a day.</p>
+  <div class="cta-row">
+    <a href="#start" class="btn-primary">Start free for 14 days</a>
+    <a href="#how" class="btn-secondary">See how it works &rarr;</a>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-status">
+        <span>9:41</span>
+        <span>&bull; &bull; &bull;</span>
+      </div>
+      <p class="phone-greeting">Good morning, Sarah</p>
+      <p class="phone-week">Week 22 &middot; 2nd trimester</p>
+
+      <div class="phone-card">
+        <div class="phone-card-label">TODAY'S PRIORITY</div>
+        <div class="phone-card-num">Iron</div>
+        <div class="phone-card-sub">2 of 3 servings &middot; spinach or lentils tonight</div>
+      </div>
+
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">Folate</div>
+          <div class="nutrient-meta">Prenatal taken</div>
+        </div>
+        <span class="check"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5 L4 7 L8 3" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">Iron</div>
+          <div class="nutrient-meta">2 of 3 servings</div>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 67%; background: #EF9F27;"></div></div>
+      </div>
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">Choline</div>
+          <div class="nutrient-meta">1 egg today</div>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 40%; background: #EF9F27;"></div></div>
+      </div>
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">DHA</div>
+          <div class="nutrient-meta">Salmon at lunch</div>
+        </div>
+        <span class="check"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5 L4 7 L8 3" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">Calcium</div>
+          <div class="nutrient-meta">On track</div>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 85%; background: #1D9E75;"></div></div>
+      </div>
+      <div class="nutrient-row">
+        <div>
+          <div class="nutrient-name">Hydration</div>
+          <div class="nutrient-meta">6 of 10 glasses</div>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 60%; background: #378ADD;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section section-bg-white">
+  <h2 class="h2">How it works</h2>
+  <p class="section-sub">Three things, every day. Each takes seconds.</p>
+
+  <div class="hiw-grid">
+
+    <div class="hiw-card">
+      <span class="hiw-num">STEP 01</span>
+      <h3 class="hiw-title">Tell us your week</h3>
+      <p class="hiw-desc">Set your due date once. Birdiecare adjusts your nutrient priorities as you progress.</p>
+      <div class="hiw-visual">
+        <div class="vis-week-label">YOU ARE IN</div>
+        <div class="vis-week">Week 22</div>
+        <div class="vis-track">
+          <div class="vis-track-fill"></div>
+          <div class="vis-track-thumb"></div>
+        </div>
+        <div class="vis-track-labels">
+          <span>0</span>
+          <span>20</span>
+          <span>40</span>
+        </div>
+        <div class="vis-tri-row">
+          <div class="vis-tri">1st</div>
+          <div class="vis-tri active">2nd</div>
+          <div class="vis-tri">3rd</div>
+        </div>
+        <div class="vis-priority">
+          <strong>This trimester:</strong> iron and choline take the lead.
+        </div>
+      </div>
+    </div>
+
+    <div class="hiw-card">
+      <span class="hiw-num">STEP 02</span>
+      <h3 class="hiw-title">Tap what you ate</h3>
+      <p class="hiw-desc">Foods are organized by the nutrient they serve. One tap = one serving credited.</p>
+      <div class="hiw-visual">
+        <div class="vis-nut-label">
+          <div class="vis-nut-name">
+            <span class="vis-nut-dot"></span>
+            <span>Iron</span>
+          </div>
+          <span class="vis-nut-status">2 of 3</span>
+        </div>
+        <div class="vis-foods">
+          <div class="vis-food tapped">
+            <div class="vis-food-icon">&#129388;</div>
+            <div class="vis-food-name">Spinach</div>
+            <div class="vis-food-meta">tapped</div>
+          </div>
+          <div class="vis-food tapped">
+            <div class="vis-food-icon">&#129744;</div>
+            <div class="vis-food-name">Lentils</div>
+            <div class="vis-food-meta">tapped</div>
+          </div>
+          <div class="vis-food">
+            <div class="vis-food-icon">&#129385;</div>
+            <div class="vis-food-name">Beef</div>
+            <div class="vis-food-meta">3 oz</div>
+          </div>
+        </div>
+        <div class="vis-tap-hint">No grams, no scales. Just tap.</div>
+      </div>
+    </div>
+
+    <div class="hiw-card">
+      <span class="hiw-num">STEP 03</span>
+      <h3 class="hiw-title">See what's left</h3>
+      <p class="hiw-desc">A simple ring tells you if you've covered today. If not, three quick suggestions.</p>
+      <div class="hiw-visual">
+        <div class="vis-progress">
+          <div class="vis-ring-wrap">
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#F1EFE8" stroke-width="9"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#D85A30" stroke-width="9"
+                      stroke-dasharray="314" stroke-dashoffset="78" stroke-linecap="round"
+                      transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="vis-ring-text">
+              <div class="vis-ring-num">6/8</div>
+              <div class="vis-ring-sub">TODAY</div>
+            </div>
+          </div>
+          <div class="vis-suggest">
+            <div class="vis-suggest-title">Still need: choline, iron</div>
+            An omelet at dinner covers both.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="inside" class="section-full" style="background: var(--sand-50);">
+  <div class="section" style="padding: 0;">
+    <h2 class="h2">What's inside</h2>
+    <p class="section-sub">The features pregnant moms actually ask for &mdash; without the bloat.</p>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#D85A30" stroke-width="1.5"/><path d="M10 6 V10 L13 12" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feature-title">8 nutrients that matter</h3>
+        <p class="feature-desc">Folate, iron, DHA, choline, calcium, vitamin D, iodine, protein. Tracked the way OBs think about them.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#D85A30" stroke-width="1.5"/><path d="M6 10 L9 13 L14 7" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feature-title">"Can I eat this?"</h3>
+        <p class="feature-desc">Search 200+ foods. Get a clear yes, no, or limit &mdash; with the actual reason and source.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#D85A30" stroke-width="1.5"/><path d="M3 8 H17 M8 3 V17" stroke="#D85A30" stroke-width="1.5"/></svg>
+        </div>
+        <h3 class="feature-title">Stage-aware shifts</h3>
+        <p class="feature-desc">First trimester focuses on folate. Second on iron. Third on DHA. Birdiecare moves with you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 6 H16 M4 10 H16 M4 14 H11" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feature-title">Weekly summary</h3>
+        <p class="feature-desc">A short Sunday recap. What you nailed, what to focus on, what to add to next week's grocery run.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 4 L10 2 L13 4 V16 L10 18 L7 16 Z" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feature-title">Symptom-aware</h3>
+        <p class="feature-desc">Nauseous today? Constipated? Birdiecare suggests foods that help &mdash; and ones to skip.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#D85A30" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="#D85A30"/></svg>
+        </div>
+        <h3 class="feature-title">Trimester-tuned targets</h3>
+        <p class="feature-desc">Built on ACOG, AAP, and NIH guidelines &mdash; with calorie and nutrient shifts that match each phase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bg-white">
+  <h2 class="h2">A new way to think about pregnancy nutrition</h2>
+  <p class="section-sub">Most apps make you log every meal. Birdiecare just asks: did the things that matter happen today?</p>
+
+  <div class="compare">
+    <div class="compare-card bad">
+      <div class="compare-label">the typical approach</div>
+      <ul class="compare-list">
+        <li>Log every bite, every gram</li>
+        <li>Calorie counting that triggers anxiety</li>
+        <li>Generic "eat healthy" advice</li>
+        <li>Same app at week 6 and week 36</li>
+      </ul>
+    </div>
+    <div class="compare-card good">
+      <div class="compare-label">birdiecare</div>
+      <ul class="compare-list">
+        <li>Tap once when you eat key foods</li>
+        <li>Focus on 8 nutrients, not calories</li>
+        <li>Stage-aware: shifts each trimester</li>
+        <li>30 seconds a day, that's it</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <p class="trust-text">"Birdiecare doesn't replace your prenatal care &mdash; it helps you show up to it informed. Built on the latest dietary recommendations from ACOG, AAP, and the National Institutes of Health."</p>
+  <div class="trust-logos">
+    <span class="trust-pill">ACOG-aligned</span>
+    <span class="trust-pill">AAP-aligned</span>
+    <span class="trust-pill">NIH DRI data</span>
+  </div>
+</section>
+
+<section id="start" class="cta-section">
+  <h2 class="cta-h2">Start your week 1 today</h2>
+  <p class="cta-sub">Whether you're trying, expecting, or somewhere in between &mdash; Birdiecare meets you where you are.</p>
+  <a href="#" class="btn-primary">Start free for 14 days</a>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-family">
+        <span class="footer-family-label">From the Birdie family</span>
+        <a href="https://birdieplay.co" class="footer-family-link">
+          <svg width="16" height="16" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 18 Q8 10 16 10 Q22 10 24 14 L26 13 L25 16 L26 18 Q24 22 18 22 L12 22 Q8 22 8 18 Z" fill="#1D9E75"/>
+            <circle cx="20" cy="14" r="1.2" fill="white"/>
+          </svg>
+          Birdieplay
+          <span class="tag">&mdash; activities for parents</span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Birdie</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sources</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

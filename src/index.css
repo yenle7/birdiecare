@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1A1715;
+    background: #FBFAF7;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-coral-400 text-white px-[26px] py-[14px] rounded-pill text-[14px] font-medium transition-colors hover:bg-coral-700;
+  }
+  .btn-primary-sm {
+    @apply inline-block bg-coral-400 text-white px-4 py-[9px] rounded-pill text-[13px] font-medium transition-colors hover:bg-coral-700;
+  }
+  .btn-secondary {
+    @apply inline-block text-coral-700 px-[18px] py-[14px] text-[14px] font-medium hover:text-coral-900;
+  }
+  .h1-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .h2-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .cta-h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
