@@ -1,0 +1,50 @@
+{
+  "$schema_note": "Copy this file to <product-repo>/.claude/agents.config.json and fill in the values. Every agent reads this at the start of its run to know which product it is working on.",
+
+  "product_tag": "Birdie_care",
+  "product_kind": "consumer mobile web app (PWA, Capacitor for iOS later)",
+
+  "notion": {
+    "database_id": "REPLACE_WITH_NOTION_DATABASE_ID",
+    "parent_property": "Parent ticket",
+    "phase_property": "Phase",
+    "agent_property": "Agent",
+    "status_property": "Status",
+    "artifact_property": "Artifact link",
+    "product_property": "Product",
+    "task_property": "Task",
+    "summary_property": "Summary"
+  },
+
+  "artifact_path": "tickets",
+
+  "stack_hints": "React 19, Vite, TypeScript, Tailwind CSS v4, Supabase JS v2, Vitest. PWA via vite-plugin-pwa. Mobile web first (390px), Capacitor for iOS later.",
+
+  "design_voice": "warm, calm, trustworthy — healthcare-adjacent audience. Generous whitespace, large tap targets, WCAG AA minimum.",
+
+  "feature_flag_tool": "PostHog",
+  "analytics_event_prefix": "birdie_",
+
+  "speed_bias": "prefer smaller, reversible changes over larger, robust ones — speed of learning > completeness of solution",
+
+  "escalation": {
+    "investigate_max_failed_fixes": 3,
+    "investigate_wall_clock_hours": 12,
+    "notify": "haiyen.as@gmail.com"
+  },
+
+  "agent_overrides": {
+    "designer": {
+      "extra_constraints": "Healthcare-appropriate. Large touch targets (min 44pt). Low-vision considerations. Avoid clinical sterility — should feel like a calm companion, not a medical chart."
+    },
+    "build": {
+      "test_command": "yarn test",
+      "commit_style": "conventional",
+      "preflight_strictness": "high"
+    },
+    "qa": {
+      "platforms": ["iOS Safari", "Android Chrome"],
+      "browser_qa": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-coral: #D85A30;
+  --color-sand: #FAF6EF;
+  --color-cream: #FFFBF5;
+  --color-ink: #1A1510;
+  --color-ink-2: #3D3228;
+  --color-ink-3: #6B5C4E;
+  --color-ink-4: #9C8E84;
+  --color-ink-5: #E8E3DB;
+  --color-teal: #3DAB8A;
+  --color-amber: #F0A830;
+  --color-ring-complete: #3DAB8A;
+  --color-ring-over: #F0A830;
+  --color-ring-track: #EDE8E0;
+
+  /* Typography */
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-pill: 100px;
+}
+
+:root {
+  /* CSS custom props for non-Tailwind usage */
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Reduced motion: disable ring pulse animations */
+@media (prefers-reduced-motion: reduce) {
+  .ring-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
