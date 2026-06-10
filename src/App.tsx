@@ -1,11 +1,12 @@
 import { BrowserRouter } from 'react-router-dom'
+import AuthGate from './components/layout/AuthGate'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-dvh bg-sand font-sans">
-        <p className="p-8 text-ink font-display text-2xl">Birdiecare</p>
-      </div>
+      <AuthGate>
+        <p className="p-8 text-ink font-display text-2xl">Authenticated</p>
+      </AuthGate>
     </BrowserRouter>
   )
 }
