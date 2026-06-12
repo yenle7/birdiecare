@@ -4,9 +4,15 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    'Missing Supabase environment variables. Copy .env.example to .env.local and fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.',
+  // Log clearly for the developer without crashing the app — use `vercel dev` to inject credentials
+  console.error(
+    '[Birdiecare] Missing Supabase env vars. Run `vercel dev` to load credentials from Vercel dashboard. ' +
+    'Auth calls will fail until credentials are present.',
   )
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+// Fallback URL keeps createClient from throwing on an empty string
+export const supabase = createClient(
+  supabaseUrl || 'https://placeholder.supabase.co',
+  supabaseAnonKey || 'placeholder-anon-key',
+)
