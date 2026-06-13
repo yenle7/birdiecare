@@ -1,6 +1,6 @@
 import type { Tap, Food, NutrientTargets, DailyTotals, NutrientKey } from '../../types'
 
-const NUTRIENT_KEYS: NutrientKey[] = [
+export const NUTRIENT_KEYS: NutrientKey[] = [
   'folate_mcg',
   'iron_mg',
   'iodine_mcg',

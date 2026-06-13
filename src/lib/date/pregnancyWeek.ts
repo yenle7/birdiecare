@@ -1,3 +1,19 @@
+/** Returns today's date as an ISO YYYY-MM-DD string in local time. */
+export function todayISO(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+/**
+ * parseDateLocal — parses a YYYY-MM-DD string as local midnight.
+ * Using new Date('YYYY-MM-DD') parses as UTC, causing off-by-one errors
+ * in negative-UTC timezones. This avoids that.
+ */
+export function parseDateLocal(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
 /**
  * pregnancyWeek — computes the current gestational week from a due date.
  *

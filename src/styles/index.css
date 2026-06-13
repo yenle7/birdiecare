@@ -47,6 +47,16 @@
   padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
 }
 
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.03); }
+}
+
+.ring-pulse {
+  animation: ring-pulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
 /* Reduced motion: disable ring pulse animations */
 @media (prefers-reduced-motion: reduce) {
   .ring-pulse {
