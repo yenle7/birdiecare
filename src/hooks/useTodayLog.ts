@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { supabase } from '../lib/supabase/client'
 import { getTodayLog, insertTap } from '../lib/supabase/queries'
 import { todayISO } from '../lib/date/pregnancyWeek'
 import type { Tap } from '../types'
